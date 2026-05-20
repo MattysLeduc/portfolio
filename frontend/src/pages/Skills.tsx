@@ -17,7 +17,6 @@ import {
   Settings,
   Terminal,
   Package,
-  Lightbulb,
   Sparkles,
   Cpu,
 } from "lucide-react";
@@ -109,7 +108,7 @@ const Skills = () => {
         setLoading(true);
         const data = await portfolioService.getSkills();
         setSkills(data);
-      } catch (err) {
+      } catch {
         // Handle error silently
         setError(t("loadError"));
       } finally {

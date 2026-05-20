@@ -11,7 +11,7 @@ export const HobbiesList: React.FC = () => {
       try {
         const data = await getAllHobbies();
         setHobbies(data);
-      } catch (error) {
+      } catch {
         // Handle error silently
       } finally {
         setLoading(false);

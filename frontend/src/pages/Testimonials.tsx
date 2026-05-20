@@ -35,7 +35,7 @@ const Testimonials = () => {
         setLoading(true);
         const data = await portfolioService.getTestimonials();
         setTestimonials(data);
-      } catch (err) {
+      } catch {
         // Handle error silently
         setError(t("loadError"));
       } finally {

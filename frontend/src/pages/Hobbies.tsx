@@ -88,7 +88,7 @@ const Hobbies = () => {
         setLoading(true);
         const data = await portfolioService.getHobbies();
         setHobbies(data);
-      } catch (err) {
+      } catch {
         // Handle error silently
         setError(t("loadError"));
       } finally {

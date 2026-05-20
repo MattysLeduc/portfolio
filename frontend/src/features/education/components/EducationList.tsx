@@ -11,7 +11,7 @@ export const EducationList: React.FC = () => {
       try {
         const data = await getAllEducation();
         setEducation(data);
-      } catch (error) {
+      } catch {
         // Handle error silently
       } finally {
         setLoading(false);

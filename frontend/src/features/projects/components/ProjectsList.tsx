@@ -11,7 +11,7 @@ export const ProjectsList: React.FC = () => {
       try {
         const data = await getAllProjects();
         setProjects(data);
-      } catch (error) {
+      } catch {
         // Handle error silently
       } finally {
         setLoading(false);

@@ -13,7 +13,7 @@ export const TestimonialsList: React.FC = () => {
       try {
         const data = await getTestimonials();
         setTestimonials(data);
-      } catch (error) {
+      } catch {
         // Handle error silently
       } finally {
         setLoading(false);

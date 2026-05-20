@@ -13,7 +13,7 @@ export const HomePage: React.FC = () => {
       try {
         const data = await portfolioService.getPortfolioSummary();
         setPortfolioData(data);
-      } catch (error) {
+      } catch {
         // Handle error silently
       } finally {
         setLoading(false);

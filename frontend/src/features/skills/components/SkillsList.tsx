@@ -11,7 +11,7 @@ export const SkillsList: React.FC = () => {
       try {
         const data = await getAllSkills();
         setSkills(data);
-      } catch (error) {
+      } catch {
         // Handle error silently
       } finally {
         setLoading(false);
