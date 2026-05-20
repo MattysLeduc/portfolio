@@ -47,7 +47,7 @@ const TestimonialsForm = () => {
     try {
       const data = await getAllTestimonials();
       setTestimonials(data);
-    } catch (error) {
+    } catch {
       toast({
         title: "Error",
         description: "Failed to load testimonials",
@@ -92,7 +92,7 @@ const TestimonialsForm = () => {
       await deleteTestimonial(id);
       setTestimonials(testimonials.filter((t) => t.testimonialId !== id));
       toast({ title: "Success", description: "Testimonial deleted" });
-    } catch (error) {
+    } catch {
       toast({
         title: "Error",
         description: "Failed to delete testimonial",
@@ -110,7 +110,7 @@ const TestimonialsForm = () => {
         ),
       );
       toast({ title: "Success", description: "Testimonial approved" });
-    } catch (error) {
+    } catch {
       toast({
         title: "Error",
         description: "Failed to approve testimonial",
@@ -128,7 +128,7 @@ const TestimonialsForm = () => {
         ),
       );
       toast({ title: "Success", description: "Testimonial declined" });
-    } catch (error) {
+    } catch {
       toast({
         title: "Error",
         description: "Failed to decline testimonial",
@@ -179,7 +179,7 @@ const TestimonialsForm = () => {
         title: "Success",
         description: "Testimonials saved successfully",
       });
-    } catch (error) {
+    } catch {
       toast({
         title: "Error",
         description: "Failed to save testimonials",

@@ -36,7 +36,7 @@ const Projects = () => {
         setLoading(true);
         const data = await portfolioService.getProjects();
         setProjects(data);
-      } catch (err) {
+      } catch {
         // Handle error silently
         setError(t("loadError"));
       } finally {

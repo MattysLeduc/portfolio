@@ -11,7 +11,7 @@ export const ExperienceTimeline: React.FC = () => {
       try {
         const data = await portfolioService.getExperiences();
         setExperiences(data);
-      } catch (error) {
+      } catch {
         // Handle error silently
       } finally {
         setLoading(false);

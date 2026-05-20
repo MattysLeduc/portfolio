@@ -24,7 +24,9 @@ export const supabaseStorageService = {
   ): Promise<ImageUploadResponse> => {
     try {
       if (!supabase) {
-        throw new Error("Supabase is not configured. Please set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY environment variables.");
+        throw new Error(
+          "Supabase is not configured. Please set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY environment variables.",
+        );
       }
 
       // Generate a unique filename

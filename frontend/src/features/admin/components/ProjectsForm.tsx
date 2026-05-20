@@ -13,7 +13,6 @@ import {
   Loader2,
   Upload,
   X,
-  ImageIcon,
 } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
 import {

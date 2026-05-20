@@ -13,7 +13,7 @@ export const ContactPage: React.FC = () => {
       try {
         const data = await getContactInfo();
         setContactInfo(data);
-      } catch (error) {
+      } catch {
         // Handle error silently
       }
     };

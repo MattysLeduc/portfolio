@@ -110,7 +110,26 @@ const ExperienceForm = () => {
       for (const exp of experiences) {
         if (!exp.titleEn?.trim()) continue;
 
-        const { experienceId, ...payload } = exp;
+        const payload = {
+          title: exp.title,
+          titleEn: exp.titleEn,
+          titleFr: exp.titleFr,
+          company: exp.company,
+          companyEn: exp.companyEn,
+          companyFr: exp.companyFr,
+          location: exp.location,
+          locationEn: exp.locationEn,
+          locationFr: exp.locationFr,
+          startDate: exp.startDate,
+          endDate: exp.endDate,
+          current: exp.current,
+          description: exp.description,
+          descriptionEn: exp.descriptionEn,
+          descriptionFr: exp.descriptionFr,
+          responsibilities: exp.responsibilities,
+          responsibilitiesEn: exp.responsibilitiesEn,
+          responsibilitiesFr: exp.responsibilitiesFr,
+        };
 
         if (exp.experienceId.startsWith("temp-")) {
           await createExperience(payload);

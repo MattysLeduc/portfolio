@@ -64,7 +64,7 @@ export const AdminDashboardPage: React.FC = () => {
         unreadMessages: unreadMessages,
         loading: false,
       });
-    } catch (error) {
+    } catch {
       // Handle error silently
       setStats((prev) => ({ ...prev, loading: false }));
     }

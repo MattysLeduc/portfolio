@@ -21,7 +21,7 @@ export const AdminMessagesPage: React.FC = () => {
       setLoading(true);
       const data = await getAllMessages();
       setMessages(data);
-    } catch (error) {
+    } catch {
       // Handle error silently
     } finally {
       setLoading(false);
@@ -39,7 +39,7 @@ export const AdminMessagesPage: React.FC = () => {
       if (selectedMessage?.messageId === messageId) {
         setSelectedMessage({ ...selectedMessage, read: true });
       }
-    } catch (error) {
+    } catch {
       // Handle error silently
     }
   };
@@ -53,7 +53,7 @@ export const AdminMessagesPage: React.FC = () => {
       if (selectedMessage?.messageId === messageId) {
         setSelectedMessage(null);
       }
-    } catch (error) {
+    } catch {
       // Handle error silently
     }
   };

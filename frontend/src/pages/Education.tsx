@@ -37,7 +37,7 @@ const Education = () => {
         setLoading(true);
         const data = await portfolioService.getEducation();
         setEducationData(data);
-      } catch (err) {
+      } catch {
         // Handle error silently
         setError(t("loadError"));
       } finally {

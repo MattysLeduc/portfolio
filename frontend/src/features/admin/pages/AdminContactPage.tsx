@@ -37,7 +37,7 @@ export const AdminContactPage: React.FC = () => {
         github: data.github || "",
         website: data.website || "",
       });
-    } catch (error) {
+    } catch {
       // Handle error silently
       showMessage("error", "Failed to load contact info");
     } finally {
@@ -56,7 +56,7 @@ export const AdminContactPage: React.FC = () => {
       setSaving(true);
       await updateContactInfo(formData);
       showMessage("success", "Contact information updated successfully");
-    } catch (error) {
+    } catch {
       // Handle error silently
       showMessage("error", "Failed to update contact info");
     } finally {

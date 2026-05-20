@@ -30,6 +30,30 @@ interface Experience {
   locationFr?: string;
 }
 
+const getExperienceSortTime = (experience: Experience) => {
+  if (experience.current) {
+    return Number.POSITIVE_INFINITY;
+  }
+
+  return new Date(
+    experience.endDate || experience.startDate || 0
+  ).getTime();
+};
+
+const sortExperiencesByMostRecent = (experiences: Experience[]) =>
+  [...experiences].sort((a, b) => {
+    const recentDateDiff = getExperienceSortTime(b) - getExperienceSortTime(a);
+
+    if (recentDateDiff !== 0) {
+      return recentDateDiff;
+    }
+
+    return (
+      new Date(b.startDate || 0).getTime() -
+      new Date(a.startDate || 0).getTime()
+    );
+  });
+
 const Experience = () => {
   const [experiences, setExperiences] = useState<Experience[]>([]);
   const [loading, setLoading] = useState(true);
@@ -41,8 +65,8 @@ const Experience = () => {
       try {
         setLoading(true);
         const data = await portfolioService.getExperiences();
-        setExperiences(data);
-      } catch (err) {
+        setExperiences(sortExperiencesByMostRecent(data));
+      } catch {
         // Handle error silently
         setError(t("loadError"));
       } finally {
